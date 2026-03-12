@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max Verstappen | 4× F1 World Champion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg-black: #020406;
+    --bg-deep: #060a0f;
+    --bg-card: #0c1219;
+    --bg-card2: #101820;
+    --rb-blue: #1e3a5f;
+    --rb-blue-mid: #1a4a8a;
+    --rb-blue-bright: #2563c4;
+    --accent: #3b82f6;
+    --accent-glow: rgba(59,130,246,0.35);
+    --accent-bright: #60a5fa;
+    --red: #e53e3e;
+    --red-bright: #fc4343;
+    --gold: #f5c842;
+    --gold-dim: #c9a832;
+    --white: #f0f4ff;
+    --white-dim: #9aafc4;
+    --border: rgba(59,130,246,0.18);
+    --border-bright: rgba(59,130,246,0.45);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-cond: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ══════════════════════════════════════════
+     NAVIGATION
+  ══════════════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    background: rgba(2,4,6,0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    height: 56px;
+    background: rgba(2,4,6,0.97);
+    border-bottom-color: var(--border-bright);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .nav-logo-badge {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--rb-blue-bright), var(--accent));
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 20px rgba(59,130,246,0.4);
+  }
+  .nav-logo-text {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .nav-logo-text span { color: var(--accent-bright); }
+
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-family: var(--font-cond);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 50%; right: 50%;
+    height: 2px;
+    background: var(--accent);
+    transition: all 0.25s ease;
+    border-radius: 1px;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--white);
+  }
+  .nav-links a:hover::after, .nav-links a.active::after {
+    left: 14px; right: 14px;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 8px;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--white);
+    border-radius: 1px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(6,10,15,0.98);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 20px;
+    z-index: 999;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none;
+    font-family: var(--font-cond);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--white-dim);
+    padding: 12px 16px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+  }
+  .mobile-menu a:hover {
+    color: var(--white);
+    background: rgba(59,130,246,0.08);
+    border-left-color: var(--accent);
+  }
+
+  /* ══════════════════════════════════════════
+     SECTIONS COMMON
+  ══════════════════════════════════════════ */
+  section { padding: 100px 40px; max-width: 1280px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 92px);
+    letter-spacing: 3px;
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .section-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin-bottom: 56px;
+    border-radius: 2px;
+  }
+
+  /* ══════════════════════════════════════════
+     HOME SECTION
+  ══════════════════════════════════════════ */
+  #home {
+    min-height: 100vh;
+    padding: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 65% 50%, rgba(30,58,95,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(37,99,196,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 50% at 85% 10%, rgba(59,130,246,0.1) 0%, transparent 50%),
+      var(--bg-black);
+  }
+
+  /* Racing stripe decoration */
+  .hero-stripe {
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 28%;
+    width: 3px;
+    background: linear-gradient(180deg, transparent 0%, var(--accent) 30%, var(--accent) 70%, transparent 100%);
+    opacity: 0.3;
+  }
+  .hero-stripe-2 {
+    position: absolute;
+    top: 0; bottom: 0;
+    right: calc(28% + 12px);
+    width: 8px;
+    background: linear-gradient(180deg, transparent 0%, rgba(59,130,246,0.15) 30%, rgba(59,130,246,0.15) 70%, transparent 100%);
+  }
+
+  /* Number 33 big background */
+  .hero-number {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(280px, 32vw, 460px);
+    color: rgba(30,58,95,0.18);
+    line-height: 1;
+    letter-spacing: -10px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 120px 60px 60px;
+    max-width: 1280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-cond);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: var(--accent-bright);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 11vw, 160px);
+    letter-spacing: 4px;
+    line-height: 0.88;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(59,130,246,0.2);
+    margin-bottom: 8px;
+  }
+  .hero-name .accent-line {
+    display: block;
+    color: var(--accent-bright);
+    -webkit-text-stroke: 0px;
+  }
+
+  .hero-title-line {
+    font-family: var(--font-cond);
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+  .hero-title-line strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-cond);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 4px;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 30px rgba(59,130,246,0.35), 0 4px 20px rgba(0,0,0,0.4);
+    align-self: flex-start;
+    border: 1px solid rgba(96,165,250,0.4);
+  }
+  .hero-cta:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(59,130,246,0.55), 0 8px 30px rgba(0,0,0,0.5);
+  }
+  .hero-cta i { font-size: 12px; transition: transform 0.2s; }
+  .hero-cta:hover i { transform: translateX(4px); }
+
+  /* STAT BAR */
+  .stat-bar {
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    position: relative;
+    z-index: 2;
+  }
+  .stat-bar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0 40px;
+  }
+  .stat-bar-item {
+    padding: 28px 24px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .stat-bar-item:last-child { border-right: none; }
+  .stat-bar-item:hover { background: rgba(59,130,246,0.05); }
+  .stat-bar-item::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-bar-item:hover::before { opacity: 1; }
+  .stat-bar-num {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 54px);
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .stat-bar-num.gold { color: var(--gold); }
+  .stat-bar-label {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* NEWS CARDS */
+  .news-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .news-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .news-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-bright);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.5), 0 0 30px rgba(59,130,246,0.1);
+  }
+  .news-thumb {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .news-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(12,18,25,0.9) 0%, transparent 60%);
+  }
+  .news-thumb.t1 { background: linear-gradient(135deg, #0d1b35 0%, #1a3a6e 50%, #0d2a4f 100%); }
+  .news-thumb.t2 { background: linear-gradient(135deg, #1a0d0d 0%, #4a1515 50%, #3a0d0d 100%); }
+  .news-thumb.t3 { background: linear-gradient(135deg, #0d1a0d 0%, #1a4a1a 50%, #0d2a0d 100%); }
+  .news-thumb-icon { position: relative; z-index: 1; }
+  .news-body { padding: 20px; }
+  .news-tag {
+    font-family: var(--font-cond);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .news-headline {
+    font-family: var(--font-cond);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .news-date {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--white-dim);
+  }
+
+  /* COUNTDOWN */
+  .countdown-banner {
+    background: linear-gradient(90deg, rgba(59,130,246,0.12), rgba(59,130,246,0.06), rgba(59,130,246,0.12));
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 40px 80px;
+    max-width: calc(1280px - 80px);
+    margin-left: auto;
+    margin-right: auto;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .countdown-label {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .countdown-race {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .countdown-race i { color: var(--accent); font-size: 20px; }
+  .countdown-timer {
+    display: flex;
+    gap: 16px;
+  }
+  .countdown-unit {
+    text-align: center;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    min-width: 64px;
+  }
+  .countdown-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--accent-bright);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .countdown-unit-label {
+    font-family: var(--font-cond);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ══════════════════════════════════════════
+     ABOUT SECTION
+  ══════════════════════════════════════════ */
+  #about { padding-top: 80px; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    position: sticky;
+    top: 80px;
+  }
+  .profile-photo {
+    height: 320px;
+    background: linear-gradient(145deg, #0a1628 0%, #1a3a6e 40%, #0d2249 70%, #060e1c 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .profile-photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(59,130,246,0.03) 20px,
+      rgba(59,130,246,0.03) 21px
+    );
+  }
+  .profile-photo-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .profile-photo-num {
+    font-family: var(--font-display);
+    font-size: 120px;
+    color: rgba(59,130,246,0.25);
+    line-height: 1;
+    letter-spacing: -4px;
+  }
+  .profile-photo-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.5);
+    margin-top: -10px;
+  }
+  .helmet-icon {
+    font-size: 72px;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .profile-info { padding: 24px; }
+  .profile-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .profile-team {
+    font-family: var(--font-cond);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .profile-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .profile-stat {
+    background: var(--bg-card2);
+    padding: 12px 14px;
+  }
+  .profile-stat-label {
+    font-family: var(--font-cond);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .profile-stat-val {
+    font-family: var(--font-cond);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge {
+    font-family: var(--font-cond);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: rgba(59,130,246,0.12);
+    color: var(--accent-bright);
+    border: 1px solid rgba(59,130,246,0.25);
+    text-transform: uppercase;
+  }
+  .badge.gold-badge {
+    background: rgba(245,200,66,0.12);
+    color: var(--gold);
+    border-color: rgba(245,200,66,0.25);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    padding-left: 20px;
+  }
+  .timeline-header {
+    font-family: var(--font-display);
+    font-size: 38px;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 36px;
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 86px;
+    top: 28px;
+    bottom: -36px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--border-bright), transparent);
+  }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-year {
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    line-height: 1;
+    padding-top: 8px;
+    text-align: right;
+    padding-right: 12px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: 80px;
+    top: 10px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg-black);
+    box-shadow: 0 0 12px rgba(59,130,246,0.6);
+    z-index: 1;
+  }
+  .timeline-dot.gold-dot { background: var(--gold); box-shadow: 0 0 12px rgba(245,200,66,0.6); }
+  .timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+    transition: all 0.3s;
+  }
+  .timeline-card:hover {
+    border-color: var(--border-bright);
+    background: var(--bg-card2);
+    transform: translateX(4px);
+  }
+  .timeline-title {
+    font-family: var(--font-cond);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .timeline-title.gold-title { color: var(--gold); }
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--white-dim);
+    line-height: 1.5;
+  }
+
+  /* ══════════════════════════════════════════
+     STATS SECTION
+  ══════════════════════════════════════════ */
+  #stats { padding-top: 80px; }
+
+  .stats-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .stat-card:hover::before { opacity: 1; }
+  .stat-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .stat-card-icon {
+    width: 52px; height: 52px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .stat-card-icon.gold-icon { background: rgba(245,200,66,0.1); color: var(--gold); border-color: rgba(245,200,66,0.2); }
+  .stat-card-val {
+    font-family: var(--font-display);
+    font-size: 48px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-card-val.gold { color: var(--gold); }
+  .stat-card-label {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+  }
+
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    margin-bottom: 48px;
+  }
+  .chart-title {
+    font-family: var(--font-cond);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .chart-sub {
+    font-size: 13px;
+    color: var(--white-dim);
+    margin-bottom: 28px;
+  }
+  .chart-wrap { height: 260px; position: relative; }
+
+  .results-table-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .results-table-head {
+    padding: 20px 28px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .results-table-title {
+    font-family: var(--font-cond);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .results-badge {
+    font-family: var(--font-cond);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: rgba(59,130,246,0.1);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    font-family: var(--font-cond);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    text-align: left;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  tbody tr:hover { background: rgba(59,130,246,0.05); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td {
+    font-family: var(--font-cond);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    padding: 16px 20px;
+  }
+  .pos-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .pos-1 { background: rgba(245,200,66,0.2); color: var(--gold); border: 1px solid rgba(245,200,66,0.4); }
+  .pos-2 { background: rgba(192,192,192,0.15); color: #c0c0c0; border: 1px solid rgba(192,192,192,0.3); }
+  .pos-3 { background: rgba(205,127,50,0.15); color: #cd7f32; border: 1px solid rgba(205,127,50,0.3); }
+  .pos-other { background: rgba(255,255,255,0.06); color: var(--white-dim); border: 1px solid transparent; }
+  .grid-arrow { color: var(--white-dim); font-size: 12px; margin: 0 8px; }
+  .pts {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--accent-bright);
+    letter-spacing: 1px;
+  }
+  .flag-emoji { font-size: 18px; margin-right: 8px; }
+
+  /* ══════════════════════════════════════════
+     GALLERY SECTION
+  ══════════════════════════════════════════ */
+  #gallery { padding-top: 80px; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .gallery-item {
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    aspect-ratio: 4/3;
+  }
+  .gallery-item:hover {
+    border-color: var(--accent);
+    transform: scale(1.01);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 20px rgba(59,130,246,0.2);
+  }
+  .gallery-thumb {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+    position: relative;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover .gallery-thumb { transform: scale(1.06); }
+  .g1 { background: linear-gradient(135deg, #0d1b35, #1e4080); }
+  .g2 { background: linear-gradient(135deg, #2a0d00, #8b2500); }
+  .g3 { background: linear-gradient(135deg, #1a1a00, #5a5200); }
+  .g4 { background: linear-gradient(135deg, #00111a, #005a8a); }
+  .g5 { background: linear-gradient(135deg, #0d1a2a, #1a3a55); }
+  .g6 { background: linear-gradient(135deg, #0a0a1a, #2a1a5a); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(6,10,15,0.92) 0%, rgba(6,10,15,0.4) 40%, transparent 70%);
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-label {
+    font-family: var(--font-cond);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .gallery-tag {
+    display: inline-block;
+    font-family: var(--font-cond);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    background: rgba(59,130,246,0.15);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(2,4,6,0.95);
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    max-width: 800px;
+    width: 90%;
+    position: relative;
+  }
+  .lightbox-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 96px;
+  }
+  .lightbox-caption {
+    text-align: center;
+    margin-top: 20px;
+    font-family: var(--font-cond);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .lightbox-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--white-dim);
+    margin-top: 4px;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: -48px; right: 0;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--white);
+    width: 38px; height: 38px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.08); border-color: var(--border-bright); }
+  .lightbox-nav {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    background: rgba(59,130,246,0.15);
+    border: 1px solid var(--border);
+    color: var(--white);
+    width: 44px; height: 44px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .lightbox-nav:hover { background: rgba(59,130,246,0.3); border-color: var(--border-bright); }
+  .lightbox-prev { left: -60px; }
+  .lightbox-next { right: -60px; }
+
+  /* ══════════════════════════════════════════
+     CONTACT SECTION
+  ══════════════════════════════════════════ */
+  #contact { padding-top: 80px; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 36px;
+  }
+
+  .contact-card-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .contact-card-sub {
+    font-size: 14px;
+    color: var(--white-dim);
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: none;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    background: rgba(59,130,246,0.04);
+  }
+  .form-textarea { height: 120px; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-cond);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(59,130,246,0.4);
+  }
+  .btn-full { width: 100%; justify-content: center; }
+
+  .newsletter-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .newsletter-row .form-input { flex: 1; margin-bottom: 0; }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .social-link {
+    width: 46px; height: 46px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white-dim);
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .social-link:hover {
+    background: rgba(59,130,246,0.12);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59,130,246,0.2);
+  }
+  .social-link.x:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); color: var(--white); }
+  .social-link.ig:hover { background: rgba(225,48,108,0.12); border-color: rgba(225,48,108,0.4); color: #e1306c; }
+  .social-link.fb:hover { background: rgba(24,119,242,0.12); border-color: rgba(24,119,242,0.4); color: #1877f2; }
+  .social-link.yt:hover { background: rgba(255,0,0,0.12); border-color: rgba(255,0,0,0.3); color: #ff0000; }
+  .social-link.tw:hover { background: rgba(0,212,255,0.08); border-color: rgba(0,212,255,0.3); color: #00d4ff; }
+
+  .success-msg {
+    display: none;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: var(--font-cond);
+    font-size: 14px;
+    color: #4ade80;
+    letter-spacing: 1px;
+    margin-top: 12px;
+    align-items: center;
+    gap: 8px;
+  }
+  .success-msg.show { display: flex; }
+
+  /* ══════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════ */
+  footer {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    margin-top: 60px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--white-dim);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(154,175,196,0.5);
+    letter-spacing: 1px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-links a {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ══════════════════════════════════════════
+     SECTION BG SEPARATION
+  ══════════════════════════════════════════ */
+  .section-bg-alt {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    width: 100%;
+  }
+  .section-bg-alt > section {
+    margin: 0 auto;
+  }
+
+  /* ══════════════════════════════════════════
+     ANIMATIONS
+  ══════════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(59,130,246,0.3); }
+    50% { box-shadow: 0 0 40px rgba(59,130,246,0.6); }
+  }
+
+  .hero-content > * { animation: fadeUp 0.7s ease backwards; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.2s; }
+  .hero-title-line { animation-delay: 0.3s; }
+  .hero-cta { animation-delay: 0.4s; }
+
+  .animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .animate-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .profile-card { position: static; max-width: 400px; }
+    .stats-cards { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 70px 20px; }
+    .hero-content { padding: 100px 24px 48px; }
+    .stat-bar-inner { grid-template-columns: repeat(2, 1fr); padding: 0 20px; }
+    .stat-bar-item:nth-child(2) { border-right: none; }
+    .stat-bar-item:nth-child(3) { border-top: 1px solid var(--border); }
+    .news-section { padding: 60px 20px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .countdown-banner { margin: 0 20px 60px; flex-direction: column; align-items: flex-start; }
+    .stats-cards { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid .gallery-item:last-child { display: none; }
+    .timeline-item { grid-template-columns: 70px 1fr; }
+    .timeline-item::before { left: 56px; }
+    .timeline-dot { left: 50px; }
+    .lightbox-prev { left: -14px; }
+    .lightbox-next { right: -14px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+    .hero-number { font-size: 200px; opacity: 0.1; right: -5%; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-grid .gallery-item:last-child { display: block; }
+    .countdown-timer { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════ -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-badge">MV</div>
+    <div class="nav-logo-text">MAX<span>33</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">HOME</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#stats">STATS</a></li>
+    <li><a href="#gallery">GALLERY</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMenu()">HOME</a>
+  <a href="#about" onclick="closeMenu()">ABOUT</a>
+  <a href="#stats" onclick="closeMenu()">STATS</a>
+  <a href="#gallery" onclick="closeMenu()">GALLERY</a>
+  <a href="#contact" onclick="closeMenu()">CONTACT</a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HOME SECTION
+══════════════════════════════════════════ -->
+<div id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-stripe-2"></div>
+  <div class="hero-number">33</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><i class="fas fa-flag-checkered"></i> Formula One World Champion</div>
+    <h1 class="hero-name">
+      MAX
+      <span class="accent-line">VERSTAPPEN</span>
+    </h1>
+    <p class="hero-title-line"><strong>4× F1 WORLD CHAMPION</strong>&nbsp;&nbsp;·&nbsp;&nbsp;RED BULL RACING #33</p>
+    <a href="#stats" class="hero-cta">EXPLORE STATS <i class="fas fa-arrow-right"></i></a>
+  </div>
+
+  <!-- STAT BAR -->
+  <div class="stat-bar">
+    <div class="stat-bar-inner">
+      <div class="stat-bar-item">
+        <div class="stat-bar-num">71</div>
+        <div class="stat-bar-label">Race Wins</div>
+      </div>
+      <div class="stat-bar-item">
+        <div class="stat-bar-num gold">4×</div>
+        <div class="stat-bar-label">World Titles</div>
+      </div>
+      <div class="stat-bar-item">
+        <div class="stat-bar-num">127</div>
+        <div class="stat-bar-label">Podiums</div>
+      </div>
+      <div class="stat-bar-item">
+        <div class="stat-bar-num">48</div>
+        <div class="stat-bar-label">Pole Positions</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-banner animate-in">
+  <div>
+    <div class="countdown-label"><i class="fas fa-clock"></i>&nbsp; Next Race</div>
+    <div class="countdown-race">
+      <i class="fas fa-location-dot"></i>
+      Australian Grand Prix — Melbourne
+    </div>
+  </div>
+  <div class="countdown-timer">
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-days">03</div>
+      <div class="countdown-unit-label">Days</div>
+    </div>
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-hours">14</div>
+      <div class="countdown-unit-label">Hours</div>
+    </div>
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-mins">27</div>
+      <div class="countdown-unit-label">Mins</div>
+    </div>
+    <div class="countdown-unit">
+      <div class="countdown-num" id="cd-secs">09</div>
+      <div class="countdown-unit-label">Secs</div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS CARDS -->
+<div class="news-section">
+  <div class="section-label">Latest News</div>
+  <div class="news-grid">
+    <div class="news-card animate-in">
+      <div class="news-thumb t1">
+        <span class="news-thumb-icon">🏆</span>
+      </div>
+      <div class="news-body">
+        <div class="news-tag">Championship</div>
+        <div class="news-headline">Verstappen Clinches Record-Breaking Fourth Consecutive Title</div>
+        <div class="news-date">November 24, 2024</div>
+      </div>
+    </div>
+    <div class="news-card animate-in" style="animation-delay:0.1s">
+      <div class="news-thumb t2">
+        <span class="news-thumb-icon">🚀</span>
+      </div>
+      <div class="news-body">
+        <div class="news-tag">Race Report</div>
+        <div class="news-headline">Las Vegas GP: Dominant Victory Extends Points Lead</div>
+        <div class="news-date">November 23, 2024</div>
+      </div>
+    </div>
+    <div class="news-card animate-in" style="animation-delay:0.2s">
+      <div class="news-thumb t3">
+        <span class="news-thumb-icon">⚙️</span>
+      </div>
+      <div class="news-body">
+        <div class="news-tag">Technical</div>
+        <div class="news-headline">Red Bull's RB20 Evolution: The Car Behind the Dynasty</div>
+        <div class="news-date">November 20, 2024</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ABOUT SECTION
+══════════════════════════════════════════ -->
+<div class="section-bg-alt">
+<section id="about">
+  <div class="section-label">Driver Profile</div>
+  <div class="section-title">ABOUT<br>MAX</div>
+  <div class="section-divider"></div>
+
+  <div class="about-grid">
+    <!-- Profile Card -->
+    <div class="profile-card animate-in">
+      <div class="profile-photo">
+        <div class="profile-photo-inner">
+          <span class="helmet-icon">🪖</span>
+          <div class="profile-photo-num">33</div>
+          <div class="profile-photo-name">VERSTAPPEN</div>
+        </div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">Max Verstappen</div>
+        <div class="profile-team">Oracle Red Bull Racing</div>
+        <div class="profile-stats">
+          <div class="profile-stat">
+            <div class="profile-stat-label">Date of Birth</div>
+            <div class="profile-stat-val">30 Sep 1997</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-label">Nationality</div>
+            <div class="profile-stat-val">🇳🇱 Dutch</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-label">Height</div>
+            <div class="profile-stat-val">181 cm</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-label">Car Number</div>
+            <div class="profile-stat-val">#33</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-label">Debut Season</div>
+            <div class="profile-stat-val">2015</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-label">Home Circuit</div>
+            <div class="profile-stat-val">Zandvoort</div>
+          </div>
+        </div>
+        <div class="profile-badges">
+          <span class="badge gold-badge">4× World Champion</span>
+          <span class="badge">Youngest Winner</span>
+          <span class="badge">Most Wins (Active)</span>
+          <span class="badge gold-badge">All-Time Great</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div class="timeline-header">CAREER TIMELINE</div>
+
+      <div class="timeline-item animate-in">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-title">F1 Debut — Youngest Ever Driver</div>
+          <div class="timeline-desc">At just 17 years old, Verstappen became the youngest driver in Formula 1 history when he debuted with Toro Rosso at the 2015 Australian Grand Prix. He immediately impressed with his racecraft, regularly outperforming his more experienced teammates.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-in" style="animation-delay:0.1s">
+        <div class="timeline-year">2016</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-title">Promoted to Red Bull — First Race Win</div>
+          <div class="timeline-desc">In his first race for Red Bull at the Spanish GP, Verstappen drove from the back to win after leaders collided. Becoming the youngest F1 race winner at 18 years and 228 days — a record that still stands today.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-in" style="animation-delay:0.2s">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-dot gold-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-title gold-title">🏆 First World Championship — Abu Dhabi Thriller</div>
+          <div class="timeline-desc">In one of F1's most dramatic season finales, Verstappen overtook Lewis Hamilton on the final lap in Abu Dhabi to claim his first Drivers' Championship. A 10-win season and the culmination of years of relentless development.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-in" style="animation-delay:0.3s">
+        <div class="timeline-year">2022–23</div>
+        <div class="timeline-dot gold-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-title gold-title">🏆🏆 Back-to-Back Dominance</div>
+          <div class="timeline-desc">With the dominant RB18 and RB19, Verstappen shattered records: 15 wins in 2022 and a historic 19 wins in 2023 — the most in a single season. The 2023 title was clinched in Qatar with six races remaining.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-in" style="animation-delay:0.4s">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-dot gold-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-title gold-title">🏆 Fourth Title — Against All Odds</div>
+          <div class="timeline-desc">Despite Red Bull facing a more competitive grid with McLaren and Ferrari challenging strongly, Verstappen delivered 9 race wins to clinch his fourth consecutive title in Las Vegas — cementing himself as one of the greatest drivers of the sport.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     STATS SECTION
+══════════════════════════════════════════ -->
+<section id="stats">
+  <div class="section-label">Performance Data</div>
+  <div class="section-title">STATS &<br>RECORDS</div>
+  <div class="section-divider"></div>
+
+  <!-- Stat Cards -->
+  <div class="stats-cards">
+    <div class="stat-card animate-in">
+      <div class="stat-card-icon gold-icon"><i class="fas fa-trophy"></i></div>
+      <div>
+        <div class="stat-card-val gold">71</div>
+        <div class="stat-card-label">Race Wins</div>
+      </div>
+    </div>
+    <div class="stat-card animate-in" style="animation-delay:0.05s">
+      <div class="stat-card-icon gold-icon"><i class="fas fa-crown"></i></div>
+      <div>
+        <div class="stat-card-val gold">4</div>
+        <div class="stat-card-label">World Titles</div>
+      </div>
+    </div>
+    <div class="stat-card animate-in" style="animation-delay:0.1s">
+      <div class="stat-card-icon"><i class="fas fa-medal"></i></div>
+      <div>
+        <div class="stat-card-val">127</div>
+        <div class="stat-card-label">Podiums</div>
+      </div>
+    </div>
+    <div class="stat-card animate-in" style="animation-delay:0.15s">
+      <div class="stat-card-icon"><i class="fas fa-flag"></i></div>
+      <div>
+        <div class="stat-card-val">48</div>
+        <div class="stat-card-label">Pole Positions</div>
+      </div>
+    </div>
+    <div class="stat-card animate-in" style="animation-delay:0.2s">
+      <div class="stat-card-icon"><i class="fas fa-stopwatch"></i></div>
+      <div>
+        <div class="stat-card-val">37</div>
+        <div class="stat-card-label">Fastest Laps</div>
+      </div>
+    </div>
+    <div class="stat-card animate-in" style="animation-delay:0.25s">
+      <div class="stat-card-icon"><i class="fas fa-circle-dot"></i></div>
+      <div>
+        <div class="stat-card-val">234</div>
+        <div class="stat-card-label">Races Entered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-container animate-in">
+    <div class="chart-title">Wins Per Season</div>
+    <div class="chart-sub">Max Verstappen's race victories from 2019 to 2024</div>
+    <div class="chart-wrap">
+      <canvas id="winsChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Results Table -->
+  <div class="results-table-wrap animate-in">
+    <div class="results-table-head">
+      <div class="results-table-title">2024 Race Results (Select)</div>
+      <div class="results-badge">2024 Season</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Race</th>
+          <th>Circuit</th>
+          <th>Grid</th>
+          <th>Result</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="flag-emoji">🇧🇭</span>Bahrain GP</td>
+          <td style="color:var(--white-dim)">Bahrain International Circuit</td>
+          <td><span style="color:var(--white-dim)">P1</span> <span class="grid-arrow">→</span></td>
+          <td><span class="pos-badge pos-1">1</span></td>
+          <td><span class="pts">25</span></td>
+        </tr>
+        <tr>
+          <td><span class="flag-emoji">🇸🇦</span>Saudi Arabian GP</td>
+          <td style="color:var(--white-dim)">Jeddah Corniche Circuit</td>
+          <td><span style="color:var(--white-dim)">P2</span> <span class="grid-arrow">→</span></td>
+          <td><span class="pos-badge pos-1">1</span></td>
+          <td><span class="pts">25</span></td>
+        </tr>
+        <tr>
+          <td><span class="flag-emoji">🇦🇺</span>Australian GP</td>
+          <td style="color:var(--white-dim)">Albert Park Circuit</td>
+          <td><span style="color:var(--white-dim)">P1</span> <span class="grid-arrow">→</span></td>
+          <td><span class="pos-badge pos-other">DNF</span></td>
+          <td><span class="pts" style="color:var(--white-dim)">0</span></td>
+        </tr>
+        <tr>
+          <td><span class="flag-emoji">🇲🇨</span>Monaco GP</td>
+          <td style="color:var(--white-dim)">Circuit de Monaco</td>
+          <td><span style="color:var(--white-dim)">P1</span> <span class="grid-arrow">→</span></td>
+          <td><span class="pos-badge pos-1">1</span></td>
+          <td><span class="pts">25</span></td>
+        </tr>
+        <tr>
+          <td><span class="flag-emoji">🇺🇸</span>Las Vegas GP</td>
+          <td style="color:var(--white-dim)">Las Vegas Street Circuit</td>
+          <td><span style="color:var(--white-dim)">P2</span> <span class="grid-arrow">→</span></td>
+          <td><span class="pos-badge pos-1">1</span></td>
+          <td><span class="pts">25 🏆</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     GALLERY SECTION
+══════════════════════════════════════════ -->
+<div class="section-bg-alt">
+<section id="gallery">
+  <div class="section-label">Media</div>
+  <div class="section-title">GALLERY</div>
+  <div class="section-divider"></div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item animate-in" onclick="openLightbox(0)">
+      <div class="gallery-thumb g1">🏎️</div>
+      <div class="gallery-overlay">
+        <div>
+          <span class="gallery-tag">Race</span>
+          <div class="gallery-label">Race Action</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item animate-in" style="animation-delay:0.08s" onclick="openLightbox(1)">
+      <div class="gallery-thumb g2">🏆</div>
+      <div class="gallery-overlay">
+        <div>
+          <span class="gallery-tag">Celebration</span>
+          <div class="gallery-label">Championship Celebration</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item animate-in" style="animation-delay:0.16s" onclick="openLightbox(2)">
+      <div class="gallery-thumb g3">🥂</div>
+      <div class="gallery-overlay">
+        <div>
+          <span class="gallery-tag">Podium</span>
+          <div class="gallery-label">Podium Ceremony</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item animate-in" style="animation-delay:0.24s" onclick="openLightbox(3)">
+      <div class="gallery-thumb g4">🔧</div>
+      <div class="gallery-overlay">
+        <div>
+          <span class="gallery-tag">Pit Stop</span>
+          <div class="gallery-label">Pit Lane Action</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item animate-in" style="animation-delay:0.32s" onclick="openLightbox(4)">
+      <div class="gallery-thumb g5">🛞</div>
+      <div class="gallery-overlay">
+        <div>
+          <span class="gallery-tag">Testing</span>
+          <div class="gallery-label">Pre-Season Testing</div>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-item animate-in" style="animation-delay:0.4s" onclick="openLightbox(5)">
+      <div class="gallery-thumb g6">🧡</div>
+      <div class="gallery-overlay">
+        <div>
+          <span class="gallery-tag">Fan</span>
+          <div class="gallery-label">Fan Moments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxBg(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-xmark"></i></button>
+    <button class="lightbox-nav lightbox-prev" onclick="prevPhoto()"><i class="fas fa-chevron-left"></i></button>
+    <button class="lightbox-nav lightbox-next" onclick="nextPhoto()"><i class="fas fa-chevron-right"></i></button>
+    <div class="lightbox-img" id="lightboxImg"></div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-sub" id="lightboxSub"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CONTACT SECTION
+══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">STAY<br>CONNECTED</div>
+  <div class="section-divider"></div>
+
+  <div class="contact-grid">
+    <!-- Newsletter -->
+    <div class="contact-card animate-in">
+      <div class="contact-card-title">Newsletter</div>
+      <div class="contact-card-sub">Get exclusive news, race previews, and behind-the-scenes content delivered straight to your inbox.</div>
+      <div class="newsletter-row">
+        <input type="email" class="form-input" id="newsletterEmail" placeholder="Your email address">
+        <button class="btn-primary" onclick="subscribeNewsletter()">
+          <i class="fas fa-paper-plane"></i> SUBSCRIBE
+        </button>
+      </div>
+      <div class="success-msg" id="newsletterSuccess">
+        <i class="fas fa-circle-check"></i>&nbsp; You're subscribed! Welcome to the MV33 community.
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-link ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-link x" title="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-link fb" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-link yt" title="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" class="social-link tw" title="Twitch"><i class="fab fa-twitch"></i></a>
+      </div>
+    </div>
+
+    <!-- Fan Message -->
+    <div class="contact-card animate-in" style="animation-delay:0.1s">
+      <div class="contact-card-title">Fan Message</div>
+      <div class="contact-card-sub">Leave a message for Max. The best fan messages are shared on official channels during race weekends.</div>
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" id="fanName" placeholder="Enter your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Message</label>
+        <textarea class="form-textarea" id="fanMsg" placeholder="Write your message to Max..."></textarea>
+      </div>
+      <button class="btn-primary btn-full" onclick="sendFanMsg()">
+        <i class="fas fa-heart"></i> SEND MESSAGE
+      </button>
+      <div class="success-msg" id="fanSuccess">
+        <i class="fas fa-circle-check"></i>&nbsp; Message received! Thank you for your support.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">MAX<span>33</span></div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Press</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-copy">© 2025 Max Verstappen. All rights reserved. This is a fan tribute site.</div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+// ── NAVBAR ──
+const navbar = document.getElementById('navbar');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section, #home');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 30) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+
+  // Active link
+  let current = 'home';
+  document.querySelectorAll('[id]').forEach(el => {
+    if (['home','about','stats','gallery','contact'].includes(el.id)) {
+      if (window.scrollY >= el.offsetTop - 120) current = el.id;
+    }
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ── HAMBURGER ──
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// ── COUNTDOWN TIMER ──
+const target = new Date();
+target.setDate(target.getDate() + 3);
+target.setHours(target.getHours() + 14);
+target.setMinutes(target.getMinutes() + 27);
+target.setSeconds(target.getSeconds() + 9);
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) return;
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ── CHART ──
+const ctx = document.getElementById('winsChart').getContext('2d');
+const seasons = ['2019','2020','2021','2022','2023','2024'];
+const wins = [3, 2, 10, 15, 19, 9];
+const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+gradient.addColorStop(0, 'rgba(59,130,246,0.85)');
+gradient.addColorStop(1, 'rgba(59,130,246,0.25)');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: seasons,
+    datasets: [{
+      label: 'Race Wins',
+      data: wins,
+      backgroundColor: wins.map((v,i) => i === 4 ? 'rgba(245,200,66,0.85)' : gradient),
+      borderColor: wins.map((v,i) => i === 4 ? 'rgba(245,200,66,1)' : 'rgba(59,130,246,1)'),
+      borderWidth: 2,
+      borderRadius: 6,
+      borderSkipped: false,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(12,18,25,0.95)',
+        borderColor: 'rgba(59,130,246,0.5)',
+        borderWidth: 1,
+        titleColor: '#9aafc4',
+        bodyColor: '#f0f4ff',
+        titleFont: { family: "'Barlow Condensed', sans-serif", size: 11, weight: '700' },
+        bodyFont: { family: "'Bebas Neue', sans-serif", size: 20 },
+        padding: 12,
+        callbacks: {
+          title: ctx => ctx[0].label + ' Season',
+          label: ctx => `  ${ctx.raw} WINS`
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: {
+          color: '#9aafc4',
+          font: { family: "'Barlow Condensed', sans-serif", size: 13, weight: '700' },
+          letterSpacing: 2
+        },
+        border: { color: 'rgba(59,130,246,0.15)' }
+      },
+      y: {
+        grid: { color: 'rgba(59,130,246,0.06)', drawBorder: false },
+        ticks: {
+          color: '#9aafc4',
+          font: { family: "'Bebas Neue', sans-serif", size: 16 },
+          stepSize: 5,
+          padding: 12
+        },
+        border: { display: false }
+      }
+    }
+  }
+});
+
+// ── GALLERY LIGHTBOX ──
+const galleryData = [
+  { emoji: '🏎️', bg: 'linear-gradient(135deg,#0d1b35,#1e4080)', label: 'Race Action', sub: 'Formula 1 Grand Prix — 2024 Season' },
+  { emoji: '🏆', bg: 'linear-gradient(135deg,#2a0d00,#8b2500)', label: 'Championship Celebration', sub: 'Las Vegas GP — Title Celebration' },
+  { emoji: '🥂', bg: 'linear-gradient(135deg,#1a1a00,#5a5200)', label: 'Podium Ceremony', sub: 'Top Step — Race Victory' },
+  { emoji: '🔧', bg: 'linear-gradient(135deg,#00111a,#005a8a)', label: 'Pit Lane Action', sub: 'Red Bull Racing Pit Stop' },
+  { emoji: '🛞', bg: 'linear-gradient(135deg,#0d1a2a,#1a3a55)', label: 'Pre-Season Testing', sub: 'Bahrain Testing — Feb 2024' },
+  { emoji: '🧡', bg: 'linear-gradient(135deg,#0a0a1a,#2a1a5a)', label: 'Fan Moments', sub: 'Orange Army — Zandvoort' },
+];
+let currentPhoto = 0;
+
+function openLightbox(i) {
+  currentPhoto = i;
+  renderLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeLightboxBg(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+}
+function prevPhoto() { currentPhoto = (currentPhoto - 1 + galleryData.length) % galleryData.length; renderLightbox(); }
+function nextPhoto() { currentPhoto = (currentPhoto + 1) % galleryData.length; renderLightbox(); }
+function renderLightbox() {
+  const d = galleryData[currentPhoto];
+  document.getElementById('lightboxImg').style.background = d.bg;
+  document.getElementById('lightboxImg').textContent = d.emoji;
+  document.getElementById('lightboxCaption').textContent = d.label;
+  document.getElementById('lightboxSub').textContent = d.sub;
+}
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') prevPhoto();
+  if (e.key === 'ArrowRight') nextPhoto();
+});
+
+// ── FORMS ──
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletterEmail').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('newsletterEmail').style.borderColor = '#e53e3e';
+    setTimeout(() => document.getElementById('newsletterEmail').style.borderColor = '', 2000);
+    return;
+  }
+  document.getElementById('newsletterEmail').value = '';
+  document.getElementById('newsletterSuccess').classList.add('show');
+  setTimeout(() => document.getElementById('newsletterSuccess').classList.remove('show'), 4000);
+}
+
+function sendFanMsg() {
+  const name = document.getElementById('fanName').value.trim();
+  const msg = document.getElementById('fanMsg').value.trim();
+  if (!name || !msg) {
+    if (!name) document.getElementById('fanName').style.borderColor = '#e53e3e';
+    if (!msg) document.getElementById('fanMsg').style.borderColor = '#e53e3e';
+    setTimeout(() => {
+      document.getElementById('fanName').style.borderColor = '';
+      document.getElementById('fanMsg').style.borderColor = '';
+    }, 2000);
+    return;
+  }
+  document.getElementById('fanName').value = '';
+  document.getElementById('fanMsg').value = '';
+  document.getElementById('fanSuccess').classList.add('show');
+  setTimeout(() => document.getElementById('fanSuccess').classList.remove('show'), 4000);
+}
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
